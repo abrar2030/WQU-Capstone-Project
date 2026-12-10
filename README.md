@@ -1,11 +1,11 @@
 # Machine Learning (Deep) Application to Portfolio Allocation
 
-### Do one-day-ahead forecasts survive transaction costs in a multi-asset portfolio?
-
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/abrar2030/WQU-Capstone-Project/blob/main/Capstone_Project.ipynb)
 ![Python](https://img.shields.io/badge/python-3.10%2B-3776AB)
 ![Notebook](https://img.shields.io/badge/format-Jupyter%20notebook-F37626)
 ![License](https://img.shields.io/badge/license-see%20LICENSE-lightgrey)
+
+### Do one-day-ahead forecasts survive transaction costs in a multi-asset portfolio?
 
 MScFE 690 Capstone Project, WorldQuant University | Group 17852
 
