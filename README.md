@@ -143,15 +143,15 @@ The notebook first defines the pipeline and then runs it step by step.
 | **Equal weight**        | $w_i = 1/N$ over the live assets                                                               |
 | **Inverse volatility**  | $w_i = \dfrac{1/\sigma_i}{\sum_j 1/\sigma_j}$ with $\sigma_i$ the 21-day annualised volatility |
 | **Mean-variance**       | Maximum-Sharpe long-only portfolio with a Ledoit-Wolf covariance and 252-day mean returns      |
-| **ML forecast weights** | $w_i \propto \operatorname{rank}(\hat f_i)/\sigma_i$ over assets with a positive forecast      |
+| **ML forecast weights** | $w_i \propto \mathrm{rank}(\hat f_i)/\sigma_i$ over assets with a positive forecast            |
 | **Cash-aware variant**  | The same sleeve scaled by $n_{\text{positive}}/n_{\text{live}}$, the remainder held in cash    |
 
-| Backtest convention | Definition                                                                                                           |
-| :------------------ | :------------------------------------------------------------------------------------------------------------------- |
-| **Drift**           | $w_{i,t} = \dfrac{w_{i,t-1}\,(1 + r_{i,t})}{1 + g_t}$ between rebalances                                             |
-| **Trading cost**    | $C_t = \sum_i \left\lvert w^{\text{new}}_{i,t} - w^{\text{drift}}_{i,t} \right\rvert c_i$ charged on rebalance dates |
-| **Cash**            | Uninvested weight earns the risk-free rate, so weights plus cash sum to one every day                                |
-| **Cap**             | Excess above 40% is redistributed to assets with room, and any unplaceable remainder is held in cash                 |
+| Backtest convention | Definition                                                                                                             |
+| :------------------ | :--------------------------------------------------------------------------------------------------------------------- |
+| **Drift**           | $w_{i,t} = \dfrac{w_{i,t-1}\,(1 + r_{i,t})}{1 + g_t}$ between rebalances                                               |
+| **Trading cost**    | $`C_t = \sum_i \left\lvert w_{i,t}^{\text{new}} - w_{i,t}^{\text{drift}} \right\rvert c_i`$ charged on rebalance dates |
+| **Cash**            | Uninvested weight earns the risk-free rate, so weights plus cash sum to one every day                                  |
+| **Cap**             | Excess above 40% is redistributed to assets with room, and any unplaceable remainder is held in cash                   |
 
 ---
 
