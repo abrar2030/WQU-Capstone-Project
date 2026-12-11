@@ -4,25 +4,30 @@
 ![Python](https://img.shields.io/badge/python-3.10%2B-3776AB)
 ![Notebook](https://img.shields.io/badge/format-Jupyter%20notebook-F37626)
 ![License](https://img.shields.io/badge/license-see%20LICENSE-lightgrey)
+[![Report](https://img.shields.io/badge/report-PDF-B31B1B)](Capstone_Report.pdf)
+[![ResearchGate](https://img.shields.io/badge/ResearchGate-publication-00CCBB?logo=researchgate&logoColor=white)](https://www.researchgate.net/publication/419098138_Machine_Learning_Deep_Application_to_Portfolio_Allocation_Do_One-Day-Ahead_Forecasts_Survive_Transaction_Costs_in_a_Multi-Asset_Portfolio)
+[![DOI](https://img.shields.io/badge/DOI-10.13140%2FRG.2.2.18044.58240-blue)](https://doi.org/10.13140/RG.2.2.18044.58240)
 
 ### Do one-day-ahead forecasts survive transaction costs in a multi-asset portfolio?
 
-MScFE 690 Capstone Project, WorldQuant University | Group 17852
+MScFE 690 Capstone Project, WorldQuant University | Group 17852 | November 2026
 
 ---
 
 ## Contents
 
-- [Overview](#overview)
+- [At a glance](#at-a-glance)
 - [Key results](#key-results)
+- [Report](#report)
 - [Repository contents](#repository-contents)
 - [Notebook structure](#notebook-structure)
+- [Method in brief](#method-in-brief)
 - [Getting started](#getting-started)
 - [Outputs and runtime](#outputs-and-runtime)
 - [Configuration](#configuration)
-- [Reproducibility notes](#reproducibility-notes)
-- [Authors](#authors)
-- [License](#license)
+- [Reproducibility](#reproducibility)
+- [Citation](#citation)
+- [Authors, license and disclaimer](#authors-license-and-disclaimer)
 
 ---
 
@@ -47,9 +52,9 @@ This project tests whether a one-day-ahead machine learning forecast can improve
 
 ## Key results
 
-All figures are net of transaction costs, weekly rebalancing, risk-free rate 0%, from 3 January 2008 to 17 September 2026.
+All figures are net of transaction costs, weekly rebalancing, risk-free rate 0%, from 3 January 2008 to 17 September 2026. Table numbers refer to the report.
 
-### Performance
+### Performance (Table 5)
 
 | Strategy                                | Net Sharpe | Net Sortino | Annual return | Annual volatility | Max drawdown | Turnover (per year) |
 | :-------------------------------------- | ---------: | ----------: | ------------: | ----------------: | -----------: | ------------------: |
@@ -60,7 +65,7 @@ All figures are net of transaction costs, weekly rebalancing, risk-free rate 0%,
 | XGBoost                                 |      0.504 |       0.706 |         7.21% |            16.53% |      -39.13% |               36.89 |
 | LSTM                                    |      0.414 |       0.557 |         5.93% |            17.98% |      -43.00% |               31.70 |
 
-### Where the shortfall comes from
+### Where the shortfall comes from (Table 7)
 
 | Strategy           | Gross Sharpe | Net Sharpe | Cost drag | Turnover (per year) |
 | :----------------- | -----------: | ---------: | --------: | ------------------: |
@@ -71,7 +76,7 @@ All figures are net of transaction costs, weekly rebalancing, risk-free rate 0%,
 | XGBoost            |        0.762 |      0.504 |     0.258 |               36.89 |
 | LSTM               |        0.624 |      0.414 |     0.209 |               31.70 |
 
-### Do the forecasts show skill?
+### Do the forecasts show skill? (Table 4)
 
 | Model         | Hit rate | Share of up days (base rate) | Out-of-sample R-squared vs zero forecast | Mean rank IC |
 | :------------ | -------: | ---------------------------: | ---------------------------------------: | -----------: |
@@ -79,7 +84,7 @@ All figures are net of transaction costs, weekly rebalancing, risk-free rate 0%,
 | Random Forest |   52.02% |                       53.05% |                                   -0.026 |       0.0102 |
 | LSTM          |   49.62% |                       53.07% |                                   -1.604 |      -0.0088 |
 
-### Effect of slower rebalancing (net Sharpe)
+### Effect of slower rebalancing, net Sharpe (Table 11)
 
 | Strategy           | Weekly | Monthly | Change |
 | :----------------- | -----: | ------: | -----: |
@@ -101,6 +106,33 @@ All figures are net of transaction costs, weekly rebalancing, risk-free rate 0%,
 |  5  | A forecast-breadth cash overlay helps the tree models.                                          | Random Forest net Sharpe rises from 0.660 to 0.724 at weekly rebalancing                                                                      |
 |  6  | The 40% cap is respected at every rebalance.                                                    | Zero breaches across 942 rebalances, maximum weight exactly 40.0%                                                                             |
 |  7  | The ranking is not stable across stress regimes.                                                | Mean-variance is least damaged in 2008 and 2022; Random Forest is best in the COVID window and worst in 2022                                  |
+|  8  | The ML shortfall is statistically meaningful against every benchmark.                           | All nine ML-versus-classical Sharpe differences are negative; 7 of 9 pass the Bonferroni threshold, Random Forest versus equal weight is borderline (Table 10) |
+
+---
+
+## Report
+
+[`Capstone_Report.pdf`](Capstone_Report.pdf) (34 pages, November 2026) is the written report for this project: *Machine Learning (Deep) Application to Portfolio Allocation: Do One-Day-Ahead Forecasts Survive Transaction Costs in a Multi-Asset Portfolio?* It is also published on [ResearchGate](https://www.researchgate.net/publication/419098138_Machine_Learning_Deep_Application_to_Portfolio_Allocation_Do_One-Day-Ahead_Forecasts_Survive_Transaction_Costs_in_a_Multi-Asset_Portfolio) with DOI [10.13140/RG.2.2.18044.58240](https://doi.org/10.13140/RG.2.2.18044.58240). Every number in it comes from the executed run saved in the notebook.
+
+| Section                          | Page | What it covers                                                                                                      |
+| :------------------------------- | ---: | :------------------------------------------------------------------------------------------------------------------ |
+| **Abstract**                     |    2 | Question, design and headline answer                                                                                |
+| **1. Introduction**              |    2 | Motivation, problem statement, research questions RQ1 to RQ3 and contributions                                      |
+| **2. Theoretical Framework**     |    4 | Classical allocation and its critics, ML in asset pricing, deep learning on daily data, crypto as an asset class    |
+| **3. Methodology**               |    6 | Data, features, models, walk-forward protocol, weight rules, backtest accounting, metrics, bootstrap inference       |
+| **4. Implementation**            |   12 | Code availability, the backtest, cap and audit routines shown as listings, and how to run the notebook              |
+| **5. Results**                   |   15 | Forecast diagnostics, performance, cost drag, regimes, inference, sensitivity, cash-aware variant, risk-free rate   |
+| **6. Discussion**                |   27 | Interpretation, relation to the literature, 14 threats to validity and what would change the verdict                |
+| **7. Conclusion and Future Work** |   31 | Answer to the research question and the planned next steps                                                          |
+| **References**                   |   32 | 41 sources in MLA format                                                                                            |
+
+### Answers to the research questions
+
+| Question                                                                       | Answer                                                                                                                                                                                       |
+| :----------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **RQ1** Does any ML portfolio beat all three classical benchmarks after costs? | No. At weekly rebalancing all nine pairwise net Sharpe differences are negative. At monthly rebalancing with halved costs, XGBoost and Random Forest edge past equal weight only             |
+| **RQ2** Which model generalises best under walk-forward evaluation?           | Random Forest (net Sharpe 0.660), then XGBoost (0.504) and the LSTM (0.414)                                                                                                                  |
+| **RQ3** Is the ranking stable across market regimes?                           | No. Mean-variance is least damaged in 2008 and 2022, Random Forest is best in the COVID window and worst in 2022, and all six strategies lose in both 2008 and 2022                           |
 
 ---
 
@@ -109,6 +141,7 @@ All figures are net of transaction costs, weekly rebalancing, risk-free rate 0%,
 | File                                               | Description                                                       |
 | :------------------------------------------------- | :---------------------------------------------------------------- |
 | [`Capstone_Project.ipynb`](Capstone_Project.ipynb) | Complete pipeline with the outputs of the executed run (36 cells) |
+| [`Capstone_Report.pdf`](Capstone_Report.pdf)       | Written report with the full method, results and discussion       |
 | [`LICENSE`](LICENSE)                               | License for the code in this repository                           |
 | [`README.md`](README.md)                           | This file                                                         |
 
@@ -242,6 +275,24 @@ All settings live in the `CONFIG` dictionary near the top of the notebook.
 
 ---
 
+## Citation
+
+If you use this work, please cite the report:
+
+```bibtex
+@misc{ahmed2026mlportfolio,
+  title        = {Machine Learning (Deep) Application to Portfolio Allocation: Do One-Day-Ahead Forecasts Survive Transaction Costs in a Multi-Asset Portfolio?},
+  author       = {Ahmed, Abrar and Fallah, Timothy Franklin and Adekoya, Adebowale Solomon},
+  year         = {2026},
+  month        = nov,
+  howpublished = {MSc Financial Engineering thesis (MScFE 690 Capstone Project), WorldQuant University},
+  doi          = {10.13140/RG.2.2.18044.58240},
+  url          = {https://www.researchgate.net/publication/419098138_Machine_Learning_Deep_Application_to_Portfolio_Allocation_Do_One-Day-Ahead_Forecasts_Survive_Transaction_Costs_in_a_Multi-Asset_Portfolio}
+}
+```
+
+---
+
 ## Authors, license and disclaimer
 
 | Authors                   |             |
@@ -249,6 +300,8 @@ All settings live in the `CONFIG` dictionary near the top of the notebook.
 | Abrar Ahmed               | Group 17852 |
 | Timothy Franklin Fallah   | Group 17852 |
 | Adebowale Solomon Adekoya | Group 17852 |
+
+**Advisor:** Ritabrata Bhattacharyya
 
 **License:** see the [LICENSE](LICENSE) file.
 
